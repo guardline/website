@@ -1,0 +1,208 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-safe: var(--safe);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-shield: var(--shield);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  /* Warm trust-y palette: deep midnight navy + warm off-white */
+  --background: oklch(0.18 0.03 255);
+  --foreground: oklch(0.98 0.01 90);
+  --card: oklch(0.23 0.035 255);
+  --card-foreground: oklch(0.98 0.01 90);
+  --popover: oklch(0.23 0.035 255);
+  --popover-foreground: oklch(0.98 0.01 90);
+  --primary: oklch(0.55 0.18 255);
+  --primary-foreground: oklch(0.20 0.04 255);
+  --secondary: oklch(0.30 0.04 255);
+  --secondary-foreground: oklch(0.98 0.01 90);
+  --muted: oklch(0.27 0.03 255);
+  --muted-foreground: oklch(0.74 0.02 255);
+  --accent: oklch(0.30 0.04 255);
+  --accent-foreground: oklch(0.98 0.01 90);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 90);
+  --border: oklch(0.32 0.03 255);
+  --input: oklch(0.32 0.03 255);
+  --ring: oklch(0.55 0.18 255);
+
+  --safe: oklch(0.72 0.17 150);
+  --warn: oklch(0.80 0.16 75);
+  --danger: oklch(0.65 0.22 25);
+  --shield: oklch(0.55 0.18 255);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---- App-specific helpers ---- */
+
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 390 / 844;
+  background: #0a0e1a;
+  border-radius: 56px;
+  padding: 14px;
+  box-shadow:
+    0 0 0 2px oklch(0.32 0.03 255),
+    0 50px 100px -20px rgba(0, 0, 0, 0.6),
+    0 30px 60px -30px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 8px #1a1f2e;
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 42px;
+  overflow: hidden;
+  background: var(--color-background);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 30px;
+  background: #000;
+  border-radius: 999px;
+  z-index: 20;
+}
+
+@media (max-width: 480px) {
+  .phone-frame {
+    max-width: 100%;
+    aspect-ratio: auto;
+    height: 100dvh;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .phone-screen {
+    border-radius: 0;
+  }
+  .phone-notch {
+    display: none;
+  }
+}
+
+/* Static phone mockup on the landing page — locked to one size everywhere */
+.phone-frame.landing-mockup {
+  width: 300px;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  border-radius: 48px;
+  padding: 12px;
+  background: #0a0e1a;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 40px 80px -25px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 6px #11151f;
+}
+.phone-frame.landing-mockup .phone-screen {
+  border-radius: 36px;
+  background: #0B1220;
+}
+.phone-frame.landing-mockup .phone-notch {
+  display: block;
+  top: 18px;
+  width: 92px;
+  height: 24px;
+}
+
+/* Soft pulsing ring for live indicators */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.55 0.18 255 / 0.6); }
+  70% { box-shadow: 0 0 0 18px oklch(0.55 0.18 255 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.55 0.18 255 / 0); }
+}
+.pulse-ring { animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+@keyframes pulse-danger {
+  0% { box-shadow: 0 0 0 0 oklch(0.65 0.22 25 / 0.7); }
+  70% { box-shadow: 0 0 0 28px oklch(0.65 0.22 25 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.65 0.22 25 / 0); }
+}
+.pulse-danger { animation: pulse-danger 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+/* Live waveform bars */
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  height: 22px;
+  background: currentColor;
+  border-radius: 2px;
+  transform-origin: center;
+  animation: wave 1s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-up { animation: slide-up 0.35s ease-out both; }
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+.shake { animation: shake-x 0.5s ease-in-out; }
